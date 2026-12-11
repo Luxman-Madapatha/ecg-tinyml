@@ -1,0 +1,30 @@
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_FREERTOS_HZ=1000
+# 8 kB, not 4 kB: the golden self-test runs TFLM in the main task at boot
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Board: ESP32-S3 with 16 MB quad flash + 8 MB octal PSRAM (N16R8 module)
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+# App is ~1 MB with TFLM, ~1.4 MB with Bluetooth too: 3 MB app partition (partitions_hub.csv, 16 MB flash)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_hub.csv"
+
+# Speed: -O2 and 240 MHz (the TFLM arena stays in internal RAM, which is faster than PSRAM)
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# ESP-NOW link security (must match the node): from the Mode D hub build
+CONFIG_ECG_LINK_ENCRYPT=y
+CONFIG_ECG_LINK_PMK="ecg-tinyml-pmk-1"
+CONFIG_ECG_LINK_LMK="ecg-tinyml-lmk-1"
+CONFIG_ECG_LINK_PEER_MAC="D0:CF:13:E0:B5:FC"
+
+# Section 3, feature 5: status to a phone / PC over the hub's own Wi-Fi hotspot + web page (WebSocket).
+# For Bluetooth LE instead: delete sdkconfig, then idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.ble" reconfigure
+CONFIG_HUB_OUT_WIFI_AP=y
+CONFIG_HTTPD_WS_SUPPORT=y

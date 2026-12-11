@@ -1,0 +1,305 @@
+{
+ "p": 0.9,
+ "enter": 16,
+ "exit": 24,
+ "features": [
+  "rmssd_mean",
+  "share_d10",
+  "share_d25",
+  "sd_mean",
+  "range_mean",
+  "mean_rr",
+  "share_S"
+ ],
+ "model": {
+  "mu": [
+   0.07428408414125443,
+   0.1044548749923706,
+   0.04156508669257164,
+   0.058986857533454895,
+   0.22655165195465088,
+   0.7851365804672241,
+   0.03573349863290787
+  ],
+  "sd": [
+   0.08618278801441193,
+   0.1887993961572647,
+   0.10839175432920456,
+   0.06463439762592316,
+   0.25320079922676086,
+   0.16682614386081696,
+   0.10178350657224655
+  ],
+  "w": [
+   -2.037436008453369,
+   3.1357622146606445,
+   0.3845800757408142,
+   0.8705085515975952,
+   1.4334405660629272,
+   -1.499061107635498,
+   -0.4254419505596161
+  ],
+  "b": -6.351450443267822
+ },
+ "ds1_loo": {
+  "af_se": 0.9160663952395866,
+  "af_pp": 0.7740142894945753,
+  "af_f1": 0.8390705679862306,
+  "false_s": 1320,
+  "false_s_kept": 726,
+  "af_patients": 2,
+  "af_patients_alerted": 2,
+  "false_af_starts_in_non_af_records": 4,
+  "hours": 11.013127314814815,
+  "per_record": {
+   "101": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "106": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "108": {
+    "af_beats": 0,
+    "flagged": 48,
+    "af_starts": 1
+   },
+   "109": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "112": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "114": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "115": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "116": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "118": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "119": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "122": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "124": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "201": {
+    "af_beats": 888,
+    "flagged": 936,
+    "af_starts": 5
+   },
+   "203": {
+    "af_beats": 2305,
+    "flagged": 2371,
+    "af_starts": 1
+   },
+   "205": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "207": {
+    "af_beats": 0,
+    "flagged": 341,
+    "af_starts": 1
+   },
+   "208": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "209": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "215": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "220": {
+    "af_beats": 0,
+    "flagged": 29,
+    "af_starts": 1
+   },
+   "223": {
+    "af_beats": 0,
+    "flagged": 54,
+    "af_starts": 1
+   },
+   "230": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   }
+  }
+ },
+ "ds2": {
+  "af_se": 0.6206007477117442,
+  "af_pp": 0.8073117558276035,
+  "af_f1": 0.7017492711370263,
+  "false_s": 2229,
+  "false_s_kept": 951,
+  "af_patients": 5,
+  "af_patients_alerted": 5,
+  "false_af_starts_in_non_af_records": 1,
+  "hours": 11.012029320987654,
+  "per_record": {
+   "100": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "103": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "105": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "111": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "113": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "117": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "121": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "123": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "200": {
+    "af_beats": 0,
+    "flagged": 175,
+    "af_starts": 1
+   },
+   "202": {
+    "af_beats": 935,
+    "flagged": 680,
+    "af_starts": 3
+   },
+   "210": {
+    "af_beats": 2518,
+    "flagged": 603,
+    "af_starts": 7
+   },
+   "212": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "213": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "214": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "219": {
+    "af_beats": 1786,
+    "flagged": 1515,
+    "af_starts": 7
+   },
+   "221": {
+    "af_beats": 2330,
+    "flagged": 2023,
+    "af_starts": 6
+   },
+   "222": {
+    "af_beats": 188,
+    "flagged": 967,
+    "af_starts": 8
+   },
+   "228": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "231": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "232": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "233": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   },
+   "234": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0
+   }
+  }
+ },
+ "date": "2026-12-10 20:31",
+ "ds2_rule": {
+  "af_se": 0.3590305530488591,
+  "af_pp": 0.7066734331387973,
+  "af_f1": 0.4761497691913147,
+  "af_tp": 2785,
+  "af_fp": 1156,
+  "af_fn": 4972,
+  "false_s": 2229,
+  "false_s_kept": 1151,
+  "true_s": 613,
+  "true_s_lost": 92,
+  "false_af_starts_in_non_af_records": 1,
+  "hours": 11.012029320987654
+ }
+}

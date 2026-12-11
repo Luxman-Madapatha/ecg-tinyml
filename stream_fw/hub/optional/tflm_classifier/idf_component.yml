@@ -1,0 +1,4 @@
+## Downloaded by idf.py on the first -DWITH_TFLM=1 build (needs internet once).
+dependencies:
+  idf: ">=5.5"
+  espressif/esp-tflite-micro: "^1.3.0"

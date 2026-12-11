@@ -1,0 +1,44 @@
+menu "ECG ESP-NOW link security"
+
+    config ECG_LINK_ENCRYPT
+        bool "Encrypt ESP-NOW frames (CCMP, AES-128)"
+        default n
+        help
+            Uses ESP-NOW's built-in encryption: every frame between the node and the hub is
+            encrypted and authenticated by the radio with AES-128 (CCMP). Frames from a board
+            without the keys cannot be read, and the hub ignores frames from any board except
+            the configured node.
+
+            Both boards must use the same setting and the same two keys. Encryption needs real
+            MAC addresses: the node's Hub MAC cannot be FF:FF:FF:FF:FF:FF, and the hub needs the
+            node's MAC below.
+
+            Applies to Modes B and D (node_fw, node_fw/hub_rx_test, stream_fw/node, stream_fw/hub).
+
+    config ECG_LINK_PMK
+        string "Primary master key (PMK): exactly 16 characters"
+        depends on ECG_LINK_ENCRYPT
+        default "ecg-tinyml-pmk-1"
+        help
+            Shared by every board on the link. Exactly 16 ASCII characters. Change the default:
+            anyone with this source code knows it. It is stored in sdkconfig and the firmware
+            in plain text, so do not commit a real key to a public repository.
+
+    config ECG_LINK_LMK
+        string "Local master key (LMK): exactly 16 characters"
+        depends on ECG_LINK_ENCRYPT
+        default "ecg-tinyml-lmk-1"
+        help
+            The key that encrypts the frames between this node and this hub. Exactly 16 ASCII
+            characters, the same on both boards. Change the default.
+
+    config ECG_LINK_PEER_MAC
+        string "Hub only: MAC of the node allowed to send"
+        depends on ECG_LINK_ENCRYPT
+        default ""
+        help
+            On the hub: the node's Wi-Fi MAC, as the node prints it at boot (EVT,link,mac=...).
+            The hub registers it as an encrypted peer at start-up and ignores every other board.
+            On the node: leave empty (the node uses its own "Hub MAC address" setting).
+
+endmenu

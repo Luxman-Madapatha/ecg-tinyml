@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv_new/
+
+# Data and generated outputs (re-created by the scripts)
+training/data/
+training/results/*
+!training/results/*.json
+!training/results/*.csv
+!training/results/*.png
+training/models/*.keras
+training/models/*_preds.npz
+*.npz
+*.bin
+analog_fw/tools/sim/
+
+# ESP-IDF build output and local config
+build/
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+
+# Host test binaries and logs
+*.exe
+*.o
+*_log.txt
+hub_*.txt
+
+# Keep the deployed model and its card (small, needed to rebuild the hub):
+#   training/models/model_int8.tflite, training/models/model_card.json,
+#   stream_fw/hub/optional/tflm_classifier/model_data.cc, golden.h
+!training/models/model_int8.tflite
+!training/models/model_card.json
+
+# Old documents and local archives
+OLD/
+*.zip

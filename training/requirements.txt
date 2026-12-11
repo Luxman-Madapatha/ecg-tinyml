@@ -1,0 +1,2 @@
+# The ML pipeline uses the project-wide list at the top of ecg-tinyml\.
+-r ../requirements.txt

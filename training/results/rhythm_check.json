@@ -1,0 +1,350 @@
+{
+ "model": "model_int8.tflite",
+ "date": "2026-12-09 15:01",
+ "ds1": {
+  "af_se": 0.9285937989351707,
+  "af_pp": 0.41433761878144215,
+  "af_f1": 0.5730022224369504,
+  "af_tp": 2965,
+  "af_fp": 4191,
+  "af_fn": 228,
+  "false_s": 1320,
+  "false_s_kept": 575,
+  "true_s": 644,
+  "true_s_lost": 22,
+  "false_af_starts_in_non_af_records": 9,
+  "hours": 11.013127314814815,
+  "per_record": {
+   "101": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 0,
+    "false_s_kept": 0
+   },
+   "106": {
+    "af_beats": 0,
+    "flagged": 179,
+    "af_starts": 1,
+    "false_s": 6,
+    "false_s_kept": 6
+   },
+   "108": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 32,
+    "false_s_kept": 32
+   },
+   "109": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 5,
+    "false_s_kept": 5
+   },
+   "112": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 0,
+    "false_s_kept": 0
+   },
+   "114": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 1,
+    "false_s_kept": 1
+   },
+   "115": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 29,
+    "false_s_kept": 29
+   },
+   "116": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 14,
+    "false_s_kept": 14
+   },
+   "118": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 13,
+    "false_s_kept": 13
+   },
+   "119": {
+    "af_beats": 0,
+    "flagged": 866,
+    "af_starts": 3,
+    "false_s": 0,
+    "false_s_kept": 0
+   },
+   "122": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 1,
+    "false_s_kept": 1
+   },
+   "124": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 16,
+    "false_s_kept": 16
+   },
+   "201": {
+    "af_beats": 888,
+    "flagged": 1494,
+    "af_starts": 3,
+    "false_s": 323,
+    "false_s_kept": 77
+   },
+   "203": {
+    "af_beats": 2305,
+    "flagged": 2349,
+    "af_starts": 1,
+    "false_s": 389,
+    "false_s_kept": 7
+   },
+   "205": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 12,
+    "false_s_kept": 12
+   },
+   "207": {
+    "af_beats": 0,
+    "flagged": 159,
+    "af_starts": 1,
+    "false_s": 10,
+    "false_s_kept": 10
+   },
+   "208": {
+    "af_beats": 0,
+    "flagged": 2109,
+    "af_starts": 4,
+    "false_s": 248,
+    "false_s_kept": 131
+   },
+   "209": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 61,
+    "false_s_kept": 61
+   },
+   "215": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 122,
+    "false_s_kept": 122
+   },
+   "220": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 5,
+    "false_s_kept": 5
+   },
+   "223": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 33,
+    "false_s_kept": 33
+   },
+   "230": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 0,
+    "false_s_kept": 0
+   }
+  }
+ },
+ "params": {
+  "nrmssd": 0.15,
+  "pdiff": 0.6,
+  "enter": 24,
+  "exit": 64
+ },
+ "ds2": {
+  "af_se": 0.3338059028225287,
+  "af_pp": 0.45832596000707837,
+  "af_f1": 0.3862788963460105,
+  "af_tp": 2590,
+  "af_fp": 3061,
+  "af_fn": 5169,
+  "false_s": 2216,
+  "false_s_kept": 1612,
+  "true_s": 613,
+  "true_s_lost": 2,
+  "false_af_starts_in_non_af_records": 5,
+  "hours": 11.012029320987654,
+  "per_record": {
+   "100": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 5,
+    "false_s_kept": 5
+   },
+   "103": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 8,
+    "false_s_kept": 8
+   },
+   "105": {
+    "af_beats": 0,
+    "flagged": 100,
+    "af_starts": 1,
+    "false_s": 16,
+    "false_s_kept": 16
+   },
+   "111": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 1,
+    "false_s_kept": 1
+   },
+   "113": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 14,
+    "false_s_kept": 14
+   },
+   "117": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 0,
+    "false_s_kept": 0
+   },
+   "121": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 1,
+    "false_s_kept": 1
+   },
+   "123": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 33,
+    "false_s_kept": 33
+   },
+   "200": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 51,
+    "false_s_kept": 51
+   },
+   "202": {
+    "af_beats": 935,
+    "flagged": 281,
+    "af_starts": 1,
+    "false_s": 406,
+    "false_s_kept": 275
+   },
+   "210": {
+    "af_beats": 2520,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 166,
+    "false_s_kept": 166
+   },
+   "212": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 22,
+    "false_s_kept": 22
+   },
+   "213": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 22,
+    "false_s_kept": 22
+   },
+   "214": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 10,
+    "false_s_kept": 10
+   },
+   "219": {
+    "af_beats": 1786,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 386,
+    "false_s_kept": 386
+   },
+   "221": {
+    "af_beats": 2330,
+    "flagged": 2377,
+    "af_starts": 1,
+    "false_s": 312,
+    "false_s_kept": 1
+   },
+   "222": {
+    "af_beats": 188,
+    "flagged": 0,
+    "af_starts": 1,
+    "false_s": 628,
+    "false_s_kept": 558
+   },
+   "228": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 22,
+    "false_s_kept": 22
+   },
+   "231": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 13,
+    "false_s_kept": 13
+   },
+   "232": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 1,
+    "false_s_kept": 1
+   },
+   "233": {
+    "af_beats": 0,
+    "flagged": 2893,
+    "af_starts": 4,
+    "false_s": 97,
+    "false_s_kept": 5
+   },
+   "234": {
+    "af_beats": 0,
+    "flagged": 0,
+    "af_starts": 0,
+    "false_s": 2,
+    "false_s_kept": 2
+   }
+  }
+ }
+}

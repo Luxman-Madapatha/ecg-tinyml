@@ -1,0 +1,40 @@
+menu "Mode C analog player"
+
+    choice PLAYER_OUTPUT
+        prompt "Analog output"
+        default PLAYER_OUT_PWM
+        config PLAYER_OUT_PWM
+            bool "LEDC PWM, 12-bit at 19.5 kHz (no extra parts; needs the RC filter)"
+        config PLAYER_OUT_MCP4725
+            bool "MCP4725 12-bit I2C DAC at 400 kHz"
+    endchoice
+
+    config PLAYER_PWM_GPIO
+        int "PWM output GPIO"
+        depends on PLAYER_OUT_PWM
+        default 4
+
+    config PLAYER_I2C_SDA
+        int "MCP4725 SDA GPIO"
+        depends on PLAYER_OUT_MCP4725
+        default 4
+
+    config PLAYER_I2C_SCL
+        int "MCP4725 SCL GPIO"
+        depends on PLAYER_OUT_MCP4725
+        default 5
+
+    config PLAYER_MCP4725_ADDR
+        hex "MCP4725 I2C address"
+        depends on PLAYER_OUT_MCP4725
+        default 0x60
+
+    config PLAYER_SYNC_GPIO
+        int "SYNC output GPIO (pulse at each playback start)"
+        default 23
+
+    config PLAYER_RMARK_GPIO
+        int "R-MARK output GPIO (pulse at each annotated beat)"
+        default 24
+
+endmenu

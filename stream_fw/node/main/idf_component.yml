@@ -1,0 +1,4 @@
+## Downloaded automatically by idf.py on the first build (needs internet once).
+dependencies:
+  idf: ">=5.5"
+  espressif/led_strip: "^3.0.0"

@@ -1,0 +1,86 @@
+menu "Mode D raw-stream hub (ESP32-S3)"
+
+    config HUB_WIFI_SSID
+        string "Router SSID to follow (optional)"
+        default ""
+        help
+            Same as the node: both boards must use one channel. Leave empty to use HUB_WIFI_CHANNEL.
+
+    config HUB_WIFI_CHANNEL
+        int "Wi-Fi channel, 2.4 GHz (when no SSID is set)"
+        range 1 13
+        default 1
+
+    config HUB_DEPTH
+        int "Jitter buffer depth in frames (key j cycles 1/2/3/4/6)"
+        range 1 16
+        default 3
+        help
+            A missing frame is given up once this many newer frames have arrived (and at least
+            250 ms passed for a resend). 3 frames = 750 ms of extra delay at most.
+
+    config HUB_INTERP_MAX
+        int "Longest gap that is interpolated, in samples (key i cycles 0/90/180/360)"
+        default 90
+        help
+            Shorter gaps are bridged with a straight line; longer ones reset the detector.
+
+    config HUB_NACK
+        bool "Ask the node to resend missing frames (key n toggles)"
+        default y
+
+    config HUB_LED
+        bool "Flash the RGB LED at every detected beat (colour = predicted class, white = no classifier)"
+        default y
+
+    config HUB_LED_PIN
+        int "RGB LED GPIO (DevKitC-1 v1.0: 48, v1.1: 38)"
+        depends on HUB_LED
+        default 48
+
+    config HUB_BEATS_AT_BOOT
+        bool "Print B lines (beat samples as hex) from boot (key b toggles)"
+        default n
+
+    choice HUB_OUTPUT
+        prompt "Status output to a phone or PC (section 3, feature 5)"
+        default HUB_OUT_WIFI_AP
+        help
+            One radio link at a time besides ESP-NOW: Bluetooth and Wi-Fi would share the radio (coexistence).
+
+        config HUB_OUT_WIFI_AP
+            bool "Wi-Fi hotspot + web page (http://192.168.4.1/, any browser)"
+        config HUB_OUT_BLE
+            bool "Bluetooth LE (Web Bluetooth page / PC logger; needs sdkconfig.ble)"
+            depends on BT_NIMBLE_ENABLED
+        config HUB_OUT_NONE
+            bool "None (serial only)"
+    endchoice
+
+    config HUB_AP_SSID
+        string "Hotspot name"
+        depends on HUB_OUT_WIFI_AP
+        default "ECG-hub"
+
+    config HUB_AP_PASS
+        string "Hotspot password (8+ characters, empty = open network)"
+        depends on HUB_OUT_WIFI_AP
+        default "ecg-tinyml"
+
+    config HUB_AP_MAX_CLIENTS
+        int "Phones / PCs that can join at once"
+        depends on HUB_OUT_WIFI_AP
+        range 1 8
+        default 4
+
+    config HUB_BLE_NAME
+        string "BLE device name"
+        depends on HUB_OUT_BLE
+        default "ECG-hub"
+
+    config HUB_OUT_BEATS
+        bool "Also send every beat (live beat strip on the page)"
+        depends on !HUB_OUT_NONE
+        default y
+
+endmenu

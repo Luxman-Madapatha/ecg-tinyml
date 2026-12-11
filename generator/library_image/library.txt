@@ -1,0 +1,18 @@
+ecg_library.bin: 8 records, 5.56 MB of 6.75 MB (packed)
+
+index  record  minutes  N/S/V/F/Q             MB    shows
+    0     100     30.1  2239/33/1/0/0         0.70  normal rhythm
+    1     119     30.1  1543/0/444/0/0        0.71  V bigeminy, frequent V
+    2     201     30.1  1635/128/198/2/0      0.67  AF episodes
+    3     208     30.1  1586/2/992/373/2      0.71  many V and F beats
+    4     219     30.1  2082/7/64/1/0         0.71  AF with V beats
+    5     221     30.1  2031/0/396/0/0        0.69  AF throughout
+    6     232     30.1  398/1382/0/0/0        0.67  S beats, long pauses
+    7     233     30.1  2230/7/831/11/0       0.71  frequent V, V runs
+
+Flash it (node C5 on COM9, ESP-IDF terminal, from stream_fw\node, after flashing the new firmware):
+  parttool.py --port COM9 write_partition --partition-name ecgdata --input ..\..\generator\library_image\ecg_library.bin
+or:
+  esptool.py --chip esp32c5 --port COM9 write_flash 0x190000 ..\..\generator\library_image\ecg_library.bin
+
+Node keys: i list, n next, m previous, 0-9 by index; button = next record.

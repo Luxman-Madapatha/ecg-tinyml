@@ -1,0 +1,9 @@
+cd D:\ecg-tinyml\stream_fw\node
+idf.py -p COM9 monitor
+
+cd D:\ecg-tinyml\stream_fw\hub
+idf.py -p COM8 monitor
+
+
+web console
+http://192.168.4.1/

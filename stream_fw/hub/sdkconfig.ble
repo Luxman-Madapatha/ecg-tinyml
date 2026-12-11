@@ -1,0 +1,11 @@
+# Feature 5 over Bluetooth LE instead of the hotspot (NimBLE, peripheral only, one connection).
+#   Remove-Item sdkconfig;  idf.py -DWITH_TFLM=1 -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.ble" reconfigure
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+CONFIG_BT_NIMBLE_LOG_LEVEL_WARNING=y
+CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y
+CONFIG_HUB_OUT_BLE=y
+CONFIG_HUB_OUT_WIFI_AP=n

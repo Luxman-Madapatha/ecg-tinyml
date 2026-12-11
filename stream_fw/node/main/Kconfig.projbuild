@@ -1,0 +1,40 @@
+menu "Mode D raw-stream node (ESP32-C5)"
+
+    config STREAM_HUB_MAC
+        string "Hub MAC address"
+        default "FF:FF:FF:FF:FF:FF"
+        help
+            Wi-Fi station MAC of the ESP32-S3 hub, printed by the hub at boot as EVT,link,mac=...
+            Set it: with FF:FF:FF:FF:FF:FF (broadcast) frames get no radio-level retries or acks,
+            so many more are lost. Resend requests from the hub still work either way.
+
+    config STREAM_WIFI_SSID
+        string "Router SSID to follow (optional)"
+        default ""
+        help
+            If the hub also joins a router, ESP-NOW must use the router's channel: put its SSID here
+            and the node scans for it at boot. Leave empty to use STREAM_WIFI_CHANNEL.
+
+    config STREAM_WIFI_CHANNEL
+        int "Wi-Fi channel, 2.4 GHz (when no SSID is set)"
+        range 1 13
+        default 1
+
+    config STREAM_BUTTON_GPIO
+        int "Button GPIO (active low): next record (library), else drops 1 s of frames"
+        default 28
+
+    config STREAM_LED
+        bool "Flash the RGB LED at every true beat (colour = class)"
+        default y
+
+    config STREAM_LED_PIN
+        int "RGB LED GPIO"
+        depends on STREAM_LED
+        default 27
+
+    config STREAM_LOG_TX
+        bool "Print a TX line for every frame at boot (key v toggles)"
+        default y
+
+endmenu

@@ -1,0 +1,115 @@
+{
+ "model": "model_int8.tflite",
+ "date": "2026-12-09 15:48",
+ "af": [
+  0.15,
+  0.6,
+  20,
+  32
+ ],
+ "floor": 0.5,
+ "ds1": {
+  "per_type": {
+   "VFREQ": {
+    "events": 31,
+    "caught": 23,
+    "alerts": 27,
+    "false": 6,
+    "se": 0.7419354838709677,
+    "false_per_h": 0.5448043801263265
+   },
+   "SFREQ": {
+    "events": 14,
+    "caught": 5,
+    "alerts": 10,
+    "false": 4,
+    "se": 0.35714285714285715,
+    "false_per_h": 0.3632029200842177
+   },
+   "VRUN": {
+    "events": 43,
+    "caught": 24,
+    "alerts": 108,
+    "false": 82,
+    "se": 0.5581395348837209,
+    "false_per_h": 7.445659861726463
+   },
+   "AF": {
+    "events": 17,
+    "caught": 17,
+    "alerts": 6,
+    "false": 3,
+    "se": 1.0,
+    "false_per_h": 0.27240219006316324
+   },
+   "PAUSE": {
+    "events": 22,
+    "caught": 17,
+    "alerts": 58,
+    "false": 41,
+    "se": 0.7727272727272727,
+    "false_per_h": 3.7228299308632313
+   }
+  },
+  "hours": 11.013127314814815,
+  "alerts": 209,
+  "alerts_per_h": 18.977352574400374,
+  "false_alerts_per_h": 12.348899282863401,
+  "beat_alarms_per_h": 663.5717349938657,
+  "v_limit": 12,
+  "s_limit": 20,
+  "vrun_all": 0.0
+ },
+ "ds2": {
+  "per_type": {
+   "VFREQ": {
+    "events": 25,
+    "caught": 17,
+    "alerts": 29,
+    "false": 10,
+    "se": 0.68,
+    "false_per_h": 0.9080978363307802
+   },
+   "SFREQ": {
+    "events": 6,
+    "caught": 5,
+    "alerts": 8,
+    "false": 2,
+    "se": 0.8333333333333334,
+    "false_per_h": 0.18161956726615605
+   },
+   "VRUN": {
+    "events": 20,
+    "caught": 6,
+    "alerts": 16,
+    "false": 10,
+    "se": 0.3,
+    "false_per_h": 0.9080978363307802
+   },
+   "AF": {
+    "events": 24,
+    "caught": 18,
+    "alerts": 22,
+    "false": 8,
+    "se": 0.75,
+    "false_per_h": 0.7264782690646242
+   },
+   "PAUSE": {
+    "events": 119,
+    "caught": 119,
+    "alerts": 137,
+    "false": 18,
+    "se": 1.0,
+    "false_per_h": 1.6345761053954044
+   }
+  },
+  "hours": 11.012029320987654,
+  "alerts": 212,
+  "alerts_per_h": 19.251674130212542,
+  "false_alerts_per_h": 4.3588696143877455,
+  "beat_alarms_per_h": 672.6280673702089,
+  "v_limit": 12,
+  "s_limit": 20,
+  "vrun_all": 0.0
+ }
+}

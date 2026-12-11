@@ -1,0 +1,292 @@
+{
+ "model": "model_int8.tflite",
+ "date": "2026-12-09 17:20",
+ "smoke": false,
+ "params": {
+  "flat": 0.04,
+  "hf": 0.2,
+  "pp": 99.0,
+  "corr": 0.7,
+  "beats": 2,
+  "hold": 2,
+  "clip": 10
+ },
+ "ds2": {
+  "blocks": {
+   "em6": {
+    "blocks": 1440,
+    "flagged": 252,
+    "pct": 17.5,
+    "latency_s": 26.5
+   },
+   "em0": {
+    "blocks": 1440,
+    "flagged": 1094,
+    "pct": 75.97222222222223,
+    "latency_s": 2.0
+   },
+   "ma6": {
+    "blocks": 1440,
+    "flagged": 76,
+    "pct": 5.277777777777778,
+    "latency_s": 58.5
+   },
+   "ma0": {
+    "blocks": 1440,
+    "flagged": 740,
+    "pct": 51.388888888888886,
+    "latency_s": 4.0
+   },
+   "flat": {
+    "blocks": 1440,
+    "flagged": 1417,
+    "pct": 98.40277777777777,
+    "latency_s": 1.0
+   },
+   "leadoff": {
+    "blocks": 1440,
+    "flagged": 1440,
+    "pct": 100.0,
+    "latency_s": 0.0
+   },
+   "clip": {
+    "blocks": 1440,
+    "flagged": 1001,
+    "pct": 69.51388888888889,
+    "latency_s": 0.5
+   },
+   "em18": {
+    "blocks": 1440,
+    "flagged": 6,
+    "pct": 0.4166666666666667,
+    "latency_s": 60.0
+   },
+   "ma18": {
+    "blocks": 1440,
+    "flagged": 7,
+    "pct": 0.4861111111111111,
+    "latency_s": 60.0
+   },
+   "em12": {
+    "blocks": 1380,
+    "flagged": 33,
+    "pct": 2.391304347826087,
+    "latency_s": 60.0
+   },
+   "ma12": {
+    "blocks": 1440,
+    "flagged": 6,
+    "pct": 0.4166666666666667,
+    "latency_s": 60.0
+   },
+   "bw0": {
+    "blocks": 1380,
+    "flagged": 30,
+    "pct": 2.1739130434782608,
+    "latency_s": 60.0
+   },
+   "clean": {
+    "blocks": 59069,
+    "flagged": 117,
+    "pct": 0.1980734395368129
+   },
+   "annotated_noisy": {
+    "blocks": 1676,
+    "flagged": 409,
+    "pct": 24.403341288782816
+   },
+   "clipped_in_record": {
+    "blocks": 8,
+    "flagged": 2,
+    "pct": 25.0
+   },
+   "false_flag_cause": {
+    "L": 0,
+    "C": 0,
+    "F": 0,
+    "N": 0,
+    "A": 0,
+    "B": 69
+   },
+   "bad_mean_pct": 59.72222222222222,
+   "mild_pct": 0.4513888888888889,
+   "per_record_false_pct": {
+    "100_noise": 0.0,
+    "100_clean": 0.0,
+    "103_noise": 0.0,
+    "103_clean": 0.0,
+    "105_noise": 0.4975124378109453,
+    "105_clean": 0.5944517833553501,
+    "111_noise": 0.10526315789473684,
+    "111_clean": 0.16787912702853947,
+    "113_noise": 0.0,
+    "113_clean": 0.0,
+    "117_noise": 0.10559662090813093,
+    "117_clean": 0.0,
+    "121_noise": 0.0,
+    "121_clean": 0.0,
+    "123_noise": 0.0,
+    "123_clean": 0.0,
+    "200_noise": 0.0,
+    "200_clean": 0.11911852293031566,
+    "202_noise": 0.0,
+    "202_clean": 0.0,
+    "210_noise": 0.0,
+    "210_clean": 0.0,
+    "212_noise": 0.0,
+    "212_clean": 0.0,
+    "213_noise": 0.4219409282700422,
+    "213_clean": 0.39040713887339656,
+    "214_noise": 0.21208907741251326,
+    "214_clean": 0.11185682326621924,
+    "219_noise": 0.0,
+    "219_clean": 0.0,
+    "221_noise": 0.21052631578947367,
+    "221_clean": 0.0,
+    "222_noise": 1.1827956989247312,
+    "222_clean": 2.7602070155261647,
+    "228_noise": 0.7009345794392523,
+    "228_clean": 0.6528189910979229,
+    "231_noise": 0.0,
+    "231_clean": 0.0,
+    "232_noise": 0.0,
+    "232_clean": 0.0,
+    "233_noise": 0.21052631578947367,
+    "233_clean": 0.11142061281337047,
+    "234_noise": 0.0,
+    "234_clean": 0.0
+   },
+   "relearns_clean": 0,
+   "relearns_noise": 7
+  },
+  "outcome": {
+   "bad_hours": 2.8,
+   "clean_hours": 16.40805555555556,
+   "alarms_off": 3993,
+   "alarms_on": 896,
+   "false_alarms_off": 3400,
+   "false_alarms_on": 615,
+   "alerts_off": 282,
+   "alerts_on": 38,
+   "clean_beats": 77406,
+   "clean_beats_gated": 999,
+   "clean_true_alarms": 5316,
+   "clean_true_alarms_gated": 43,
+   "false_dets_bad": 1796,
+   "alarms_off_per_h": 1426.0714285714287,
+   "alarms_on_per_h": 320.0,
+   "false_alarms_off_per_h": 1214.2857142857144,
+   "false_alarms_on_per_h": 219.64285714285717,
+   "alerts_off_per_h": 100.71428571428572,
+   "alerts_on_per_h": 13.571428571428573,
+   "clean_beats_gated_pct": 1.2905976280908458,
+   "clean_true_alarms_gated_pct": 0.8088788562829194
+  }
+ },
+ "ds2_clean_alerts": {
+  "gate off": {
+   "per_type": {
+    "VFREQ": {
+     "events": 25,
+     "caught": 17,
+     "alerts": 30,
+     "false": 11,
+     "se": 0.68,
+     "false_per_h": 0.9989076199638582
+    },
+    "SFREQ": {
+     "events": 6,
+     "caught": 4,
+     "alerts": 7,
+     "false": 2,
+     "se": 0.6666666666666666,
+     "false_per_h": 0.18161956726615605
+    },
+    "VRUN": {
+     "events": 20,
+     "caught": 6,
+     "alerts": 15,
+     "false": 9,
+     "se": 0.3,
+     "false_per_h": 0.8172880526977022
+    },
+    "AF": {
+     "events": 24,
+     "caught": 18,
+     "alerts": 22,
+     "false": 8,
+     "se": 0.75,
+     "false_per_h": 0.7264782690646242
+    },
+    "PAUSE": {
+     "events": 119,
+     "caught": 119,
+     "alerts": 137,
+     "false": 18,
+     "se": 1.0,
+     "false_per_h": 1.6345761053954044
+    }
+   },
+   "hours": 11.012029320987654,
+   "alerts": 211,
+   "alerts_per_h": 19.160864346579462,
+   "false_alerts_per_h": 4.3588696143877455,
+   "beat_alarms_per_h": 668.4508173230873,
+   "v_limit": 12,
+   "s_limit": 20,
+   "vrun_all": false
+  },
+  "gate on": {
+   "per_type": {
+    "VFREQ": {
+     "events": 25,
+     "caught": 17,
+     "alerts": 27,
+     "false": 8,
+     "se": 0.68,
+     "false_per_h": 0.7264782690646242
+    },
+    "SFREQ": {
+     "events": 6,
+     "caught": 4,
+     "alerts": 7,
+     "false": 2,
+     "se": 0.6666666666666666,
+     "false_per_h": 0.18161956726615605
+    },
+    "VRUN": {
+     "events": 20,
+     "caught": 6,
+     "alerts": 7,
+     "false": 1,
+     "se": 0.3,
+     "false_per_h": 0.09080978363307803
+    },
+    "AF": {
+     "events": 24,
+     "caught": 18,
+     "alerts": 21,
+     "false": 7,
+     "se": 0.75,
+     "false_per_h": 0.6356684854315462
+    },
+    "PAUSE": {
+     "events": 119,
+     "caught": 119,
+     "alerts": 137,
+     "false": 18,
+     "se": 1.0,
+     "false_per_h": 1.6345761053954044
+    }
+   },
+   "hours": 11.012029320987654,
+   "alerts": 199,
+   "alerts_per_h": 18.071146942982526,
+   "false_alerts_per_h": 3.269152210790809,
+   "beat_alarms_per_h": 668.4508173230873,
+   "v_limit": 12,
+   "s_limit": 20,
+   "vrun_all": false
+  }
+ }
+}

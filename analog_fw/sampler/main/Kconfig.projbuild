@@ -1,0 +1,34 @@
+menu "Mode C analog sampler"
+
+    config SAMPLER_ADC_GPIO
+        int "ADC input GPIO (AD8232 OUTPUT); must be an ADC1 pin, GPIO1-10"
+        range 1 10
+        default 4
+
+    config SAMPLER_SYNC_GPIO
+        int "SYNC input GPIO (from the player)"
+        default 5
+
+    config SAMPLER_RMARK_GPIO
+        int "R-MARK input GPIO (from the player)"
+        default 6
+
+    config SAMPLER_LOP_GPIO
+        int "AD8232 LO+ input GPIO"
+        default 7
+
+    config SAMPLER_LOM_GPIO
+        int "AD8232 LO- input GPIO"
+        default 15
+
+    config SAMPLER_RAW_AT_BOOT
+        bool "Stream raw ADC samples (A lines) from power-up"
+        default n
+        help
+            360 lines a second; toggle at run time with the 'w' key instead.
+
+    config SAMPLER_BEATS_AT_BOOT
+        bool "Print cut beats (B lines) from power-up"
+        default y
+
+endmenu

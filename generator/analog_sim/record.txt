@@ -1,0 +1,10 @@
+record 0 (synthetic): 10.0 min, 216000 samples at 360 Hz
+beats (marks): 732  N/S/V/F/Q = 672/0/60/0/0
+scaling: 600 codes per mV, 0 mV = code 2048, range +/-3.41 mV
+clipped samples: 0.000 %
+ecg_record.bin: 437920 B of 2097152 B, CRC32 0x1D51350C
+
+Flash it (player C5 on COM9, ESP-IDF terminal, from analog_fw\player):
+  parttool.py --port COM9 write_partition --partition-name ecgdata --input ..\..\generator\analog_image\ecg_record.bin
+or:
+  esptool.py --chip esp32c5 --port COM9 write_flash 0x190000 ..\..\generator\analog_image\ecg_record.bin

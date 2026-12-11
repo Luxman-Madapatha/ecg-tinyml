@@ -1,0 +1,18 @@
+menu "Hub ESP-NOW receive test"
+
+    config HUB_WIFI_SSID
+        string "Router SSID to follow (optional)"
+        default ""
+        help
+            Same as the node's setting: both boards must end up on the same channel.
+
+    config HUB_WIFI_CHANNEL
+        int "Wi-Fi channel (when no SSID is set)"
+        range 1 13
+        default 1
+
+    config HUB_SEND_ACK
+        bool "Send an ack per beat (node measures round-trip latency)"
+        default y
+
+endmenu

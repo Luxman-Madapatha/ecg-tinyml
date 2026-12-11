@@ -1,0 +1,11 @@
+duration          : 9.8 min scored, 1 playback start(s), first 10 s after each left out
+annotated beats   : 721   detections: 721   search-back: 0
+chain delay       : -8.3 ms (detection relative to the R-MARK, removed before matching)
+TP / FN / FP      : 721 / 0 / 0   (match window +/-150 ms)
+sensitivity Se    : 100.00 %
+pos. predictivity : 100.00 %
+timing error      : median 0.0 ms, p95 8.3 ms
+  class N         : Se 100.00 %  (663/663)
+  class V         : Se 100.00 %  (58/58)
+beats saved       : 721 labelled beats -> analog_beats.npz (N/S/V/F/Q 663/0/58/0/0)
+result            : PASS  (Se > 99 % required)

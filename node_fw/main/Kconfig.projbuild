@@ -1,0 +1,73 @@
+menu "ECG virtual sensor node (Mode B)"
+
+    config NODE_HUB_MAC
+        string "Hub MAC address"
+        default "FF:FF:FF:FF:FF:FF"
+        help
+            Wi-Fi station MAC of the ESP32-S3 hub, printed by the hub at boot as EVT,link,mac=...
+            FF:FF:FF:FF:FF:FF broadcasts: works without setup, but there are no MAC-level acks,
+            so lost packets can only be seen on the hub side. Set the real MAC for the pass check.
+
+    config NODE_WIFI_SSID
+        string "Router SSID to follow (optional)"
+        default ""
+        help
+            When the hub is connected to a router (Part 1, for the phone app), ESP-NOW has to use
+            the router's channel. Put the router's SSID here and the node scans for it at boot and
+            uses its channel. The node is locked to 2.4 GHz, so it finds the router's 2.4 GHz
+            radio even if the same SSID is also broadcast on 5 GHz. Leave empty to use
+            NODE_WIFI_CHANNEL.
+
+    config NODE_WIFI_CHANNEL
+        int "Wi-Fi channel, 2.4 GHz (when no SSID is set)"
+        range 1 13
+        default 1
+
+    config NODE_SPEED_X10
+        int "Replay speed x10 (10 = real time, 100 = 10x)"
+        range 1 1000
+        default 10
+
+    config NODE_START_PRESET
+        int "Preset at power-up"
+        range 0 63
+        default 0
+
+    config NODE_BUTTON_GPIO
+        int "Preset button GPIO (active low)"
+        default 28 if IDF_TARGET_ESP32C5
+        default 0
+        help
+            The BOOT button: GPIO28 on ESP32-C5-DevKitC-1, GPIO0 on classic ESP32 DevKits.
+
+    choice NODE_LED_KIND
+        prompt "Beat LED"
+        default NODE_LED_RGB if IDF_TARGET_ESP32C5
+        default NODE_LED_GPIO
+        help
+            Flashes on every beat sent.
+
+        config NODE_LED_RGB
+            bool "Addressable RGB LED (colour = beat label)"
+            help
+                ESP32-C5-DevKitC-1 has a WS2812-type LED on GPIO27. Colours:
+                N green, S amber, V red, F purple, Q blue; brief flash per beat.
+
+        config NODE_LED_GPIO
+            bool "Plain LED on a GPIO"
+
+        config NODE_LED_NONE
+            bool "No LED"
+    endchoice
+
+    config NODE_LED_PIN
+        int "LED GPIO"
+        depends on !NODE_LED_NONE
+        default 27 if IDF_TARGET_ESP32C5
+        default 2
+
+    config NODE_LOG_EVERY_PACKET
+        bool "Print a TX line for every packet"
+        default y
+
+endmenu

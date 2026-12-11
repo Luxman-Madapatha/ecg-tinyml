@@ -1,0 +1,21 @@
+signal            : 30.0 min of stream, 1 record start(s); 10 s warm-up and 3 s after each reset left out
+link              : 7159 frames received, 0 of them resends, 0 duplicates, 0 too late; 0 resend requests
+signal lost       : 0 samples (0.00 %) in 0 interpolated + 0 reset gaps
+true beats scored : 3051 (of 3068 received)   detections: 3049
+filter delay      : +5.6 ms (removed before matching)
+TP / FN / FP      : 3049 / 2 / 0   (match window +/-150 ms)
+sensitivity Se    : 99.93 %
+pos. predictivity : 100.00 %
+timing error      : median 0.0 ms, p95 36.1 ms
+  class N         : Se 100.00 %  (2210/2210)
+  class S         : Se 100.00 %  (7/7)
+  class V         : Se 99.76 %  (821/823)
+  class F         : Se 100.00 %  (11/11)
+classification    : 3048 matched beats classified, accuracy 94.49 %
+  confusion (rows true N S V F Q, columns predicted):
+    N    2180      1      3     26      0
+    S       0      2      5      0      0
+    V      24     96    697      3      0
+    F       9      0      1      1      0
+    Q       0      0      0      0      0
+result            : PASS  (Se > 99 % required)

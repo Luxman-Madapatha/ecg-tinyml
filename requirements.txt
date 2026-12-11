@@ -1,0 +1,36 @@
+# ECG TinyML project: one Python environment for every PC-side tool, Parts 2A-2D and the ML pipeline.
+# Python 3.10-3.12 (TensorFlow has no 3.13/3.14 build). CPU only: no GPU needed.
+#
+#   cd ecg-tinyml
+#   <path to python 3.11>\python.exe -m venv .venv
+#   .venv\Scripts\Activate.ps1
+#   pip install --upgrade pip
+#   pip install -r requirements.txt
+#
+# ESP-IDF keeps its own Python environment for idf.py: do not install these into it.
+
+# --- Core: every part ----------------------------------------------------------------------------
+numpy>=1.24              # signals, frames, beats
+scipy>=1.10              # 0.5-40 Hz filters, resampling (generator, Mode C/D checks, training)
+matplotlib>=3.7          # all charts and reports (viz.py, report.py, *_check.py)
+
+# --- Part 2A: generator + UDP streaming (generator/) -----------------------------------------------
+wfdb>=4.1                # MIT-BIH records and annotations (sources.py, export_node.py, 01_extract.py)
+
+# --- Part 2B: C5 node over ESP-NOW (node_fw/tools/) --------------------------------------------------
+pyserial>=3.5            # serial_log.py: reads the hub/node COM ports while streaming
+
+# --- Part 2C: analog chain, Mode C (analog_fw/tools/) ------------------------------------------------
+# simulate_chain.py and mode_c_check.py need only the core packages above.
+
+# --- Part 2D: raw stream, Mode D (stream_fw/tools/) --------------------------------------------------
+# mode_d_check.py needs only the core packages; tflite_to_c.py needs nothing extra.
+
+# --- ML pipeline (training/) -------------------------------------------------------------------------
+tensorflow>=2.16,<2.20   # training, INT8 conversion, TFLite interpreter (Windows: CPU build)
+scikit-learn>=1.3        # random-forest baseline (03_baseline.py)
+
+# --- Optional ---------------------------------------------------------------------------------------
+emlearn>=0.20            # C export of the random-forest baseline (03_baseline.py skips it if missing)
+# QAT only (step 11 fallback), in a separate shell with TF_USE_LEGACY_KERAS=1:
+#   pip install tf-keras tensorflow-model-optimization

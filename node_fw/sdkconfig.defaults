@@ -1,0 +1,8 @@
+# Node target: ESP32-C5 (ESP32-C5-DevKitC-1). For a classic ESP32 run `idf.py set-target esp32`
+# and set the button to GPIO0 and the LED to a plain GPIO 2 in menuconfig.
+CONFIG_IDF_TARGET="esp32c5"
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# 1 ms ticks so pacing sleeps are fine-grained
+CONFIG_FREERTOS_HZ=1000

@@ -1,0 +1,7 @@
+# Name,   Type, SubType, Offset,   Size
+# 8 MB flash (as detected at boot on this C5 board): 1.5 MB app, 6.4 MB for the ECG record library.
+# The library starts at 0x190000 as before, so a single ecg_record.bin flashes to the same address.
+nvs,      data, nvs,     0x9000,   0x6000
+phy_init, data, phy,     0xf000,   0x1000
+factory,  app,  factory, 0x10000,  0x180000
+ecgdata,  data, 0x41,    0x190000, 0x670000
