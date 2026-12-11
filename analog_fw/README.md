@@ -1,3 +1,5 @@
+> **Earlier stage (Part 2C, Mode C: analog chain).** Kept for the record. The final system is in [`../stream_fw/`](../stream_fw/README.md); it reuses `components/ecg_dsp` (Pan-Tompkins detector, beat cutter, record-image reader) from here.
+
 # Mode C: analog ECG chain (ESP32-C5 player -> AD8232 -> ESP32-S3)
 
 Plan section 2.5 (optional, W13-W14). A recorded ECG is played as a real voltage,

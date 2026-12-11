@@ -1,3 +1,5 @@
+> **Still used by the final system:** `export_library.py` builds the node's record library (see [`../stream_fw/README.md`](../stream_fw/README.md)), and `sources.py` cuts beats for `training/01_extract.py`. The UDP streamer below (Part 2A) and `export_node.py` (Mode B) are earlier stages, kept for the record.
+
 # Part 2A — Python UDP beat streamer
 
 | File | What it does |

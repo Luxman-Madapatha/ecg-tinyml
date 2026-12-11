@@ -1,3 +1,5 @@
+> **Earlier stage (Part 2B, Mode B: pre-cut beats over ESP-NOW).** Kept for the record. The final system is in [`../stream_fw/`](../stream_fw/README.md); it still reuses `components/ecg_common` (ESP-NOW link set-up) and `tools/serial_log.py` from here.
+
 # Part 2.4 — Mode B: ESP32-C5 virtual sensor node
 
 An ESP32-C5 holds a few thousand labelled beats in flash and sends them to the ESP32-S3 hub
