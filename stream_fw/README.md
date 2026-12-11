@@ -5,6 +5,18 @@ ESP-NOW, 90 samples (250 ms) per frame. The ESP32-S3 hub puts the frames back in
 then filters, detects R-peaks, cuts 187-sample beats, classifies them with three models, raises alerts, checks
 signal quality and serves the results to any phone through its own Wi-Fi hotspot.
 
+```mermaid
+flowchart LR
+  F["ESP-NOW frames<br/>90 samples each"] --> RX["Receive<br/>reorder 3 frames<br/>resend after 250 ms"]
+  RX --> FI["Causal filter<br/>0.5-40 Hz"] --> RS["Resample<br/>360 to 125 Hz"]
+  RS --> DET["Pan-Tompkins<br/>R-peak"] --> Q["Beat queue<br/>waits for the next R-peak"]
+  Q --> FE["187 samples<br/>+ 4 RR features"] --> CL["classify()<br/>CNN + forest"]
+  CL --> RH["rhythm.c<br/>alerts + AF model"]
+  SQ["sqi.c<br/>signal quality"] -. "~ flag" .-> CL
+  RS --> SQ
+  RH --> OUT["Serial lines C K W H<br/>page packets"]
+```
+
 ## Layout
 
 | Path | What it is |
@@ -32,6 +44,24 @@ signal quality and serves the results to any phone through its own Wi-Fi hotspot
 Reused from earlier stages: `analog_fw/components/ecg_dsp` (Pan-Tompkins, beat cutter, record image reader),
 `node_fw/components/ecg_common` (ESP-NOW link setup), `generator/export_library.py` (record library),
 `node_fw/tools/serial_log.py` (logging both boards).
+
+## Three models on the hub
+
+All three run in `classify()` in `stream_proc.c`, once per beat. The CNN decides, the forest checks, the
+rhythm model watches the beat stream. Only the CNN's classes and the rhythm module can raise an alert.
+
+```mermaid
+flowchart TD
+  BEAT["One beat from the cutter<br/>187 INT8 samples + 4 RR features"]
+  BEAT --> CNN["Model 1: INT8 1D-CNN, TFLM<br/>17 kB, 2.1 ms<br/>N S V F Q + confidence"]
+  BEAT --> RF["Model 2: random forest, 60 trees<br/>334 kB, 36 inputs<br/>second opinion only (key k)"]
+  CNN -- "class" --> AG["Agreement check<br/>K line, SHADOW every 10 s<br/>orange dot on the page"]
+  RF -- "class" --> AG
+  CNN -- "class + RR" --> RH["rhythm.c<br/>pattern alerts<br/>Model 3: logistic regression, 7 RR features<br/>AF after 16 beats with p above 0.9 (key y)"]
+  RH --> W["Alerts: W lines and the phone page"]
+  classDef main fill:#fdecea,stroke:#D9483B,color:#13233A
+  class CNN main
+```
 
 ## Build and flash (ESP-IDF 5.5, Windows; hub COM8, node COM9)
 
@@ -83,6 +113,10 @@ WebSocket delivered nothing to a phone in testing).
 
 Keep the **PC** on its normal network: the hotspot has no internet.
 
+![Monitor page](../docs/img/monitor_page_demo.png)
+
+*The page opened from disk with its demo data. Served by the hub, it hides the Bluetooth and demo buttons.*
+
 ## Keys
 
 | Node (C5) | | Hub (S3) | |
@@ -115,6 +149,34 @@ Default library indexes: 0 = 100, 1 = 119, 2 = 201, 3 = 208, 4 = 219, 5 = 221 (A
 | `M,n,label` | the record's own beat label (for scoring) |
 | `STAT`, `CLS`, `SHADOW`, `SEC`, `RSSI`, `WEBSTAT` | link, classifier timing, model agreement, security, radio, page delivery (every 10 s) |
 | `EVT,…` | boot, configuration, record changes (`EVT,patient,record=…,previous=…`) |
+
+## Radio link
+
+```mermaid
+sequenceDiagram
+  participant N as Node (C5)
+  participant H as Hub (S3)
+  N->>H: frame 100 (90 samples, encrypted)
+  N-xH: frame 101 (lost)
+  N->>H: frame 102
+  Note over H: gap seen, waits 250 ms
+  H->>N: resend request for 101
+  N->>H: frame 101 again, from the 8 s ring
+  Note over H: frames back in order, processing goes on
+  Note over H: not back within 1 s: gaps up to 0.25 s are bridged
+```
+
+## Possible-AF alert
+
+```mermaid
+stateDiagram-v2
+  [*] --> Regular
+  Regular --> Irregular: 16 beats in a row with p above 0.9, W AF_START
+  Irregular --> Regular: 24 beats in a row below, W AF_END
+  Irregular --> Regular: new patient, hub resets
+```
+
+With key `y` the hand-set rule decides instead (20 beats in, 32 out).
 
 ## Record library
 

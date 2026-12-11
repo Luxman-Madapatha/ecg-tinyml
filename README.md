@@ -9,13 +9,21 @@ TensorFlow Lite Micro. A random forest checks each call, a learned model watches
 atrial fibrillation, and the hub turns the result into alerts that any phone can see through the hub's own
 Wi-Fi hotspot. No app, no router, no cloud.
 
-```
- ESP32-C5 node                      ESP32-S3 hub (240 MHz)                                  Phone / PC
- ──────────────                     ──────────────────────────────────────────────────      ──────────
- 8 MIT-BIH records in flash         receive → filter → R-peaks → cut beat + 4 RR features   browser on
- replayed at 360 Hz      ─ESP-NOW─► → CNN (decides) + random forest (checks)        ─Wi-Fi─► 192.168.4.1
- numbered, encrypted frames         → rhythm model, pattern alerts, signal-quality gate      (hotspot ECG-hub)
- resends on request      ◄─NACK───
+```mermaid
+flowchart LR
+  subgraph NODE["ESP32-C5 sensor node"]
+    LIB["Record library<br/>8 MIT-BIH records in flash"] --> TX["Replay at 360 Hz<br/>numbered 90-sample frames"]
+  end
+  subgraph HUB["ESP32-S3 hub, 240 MHz"]
+    RX["Receive<br/>reorder, request lost frames"] --> DSP["Filter 0.5-40 Hz, 125 Hz<br/>R-peaks, beat + 4 RR features"]
+    DSP --> ML["CNN decides<br/>forest checks<br/>rhythm model watches"]
+    ML --> MON["Pattern alerts<br/>signal-quality gate"]
+    MON --> WEB["Hotspot ECG-hub<br/>web server"]
+  end
+  PHONE["Phone or PC browser<br/>http://192.168.4.1/"]
+  TX -- "encrypted ESP-NOW" --> RX
+  RX -. "resend request" .-> TX
+  PHONE -- "HTTP poll, once a second" --> WEB
 ```
 
 ## Headline results
@@ -35,6 +43,8 @@ choice was made on the training patients.
 | Bad signal | alerts in bad signal −84 %, 0.2 % of clean time lost |
 | Phone | every beat and alert delivered, median delay 0.5 s |
 
+![False alarms per hour and AF F1](docs/img/alarms_and_af.png)
+
 ## Repository map
 
 | Folder | What it holds | README |
@@ -45,6 +55,18 @@ choice was made on the training patients.
 | [`analog_fw/`](analog_fw/) | Earlier stage (Mode C, analog chain); its `components/ecg_dsp` (Pan-Tompkins, beat cutter, record image) is reused by the final system | [analog_fw/README.md](analog_fw/README.md) |
 | [`node_fw/`](node_fw/) | Earlier stage (Mode B, pre-cut beats); its ESP-NOW link component and serial logger are reused | [node_fw/README.md](node_fw/README.md) |
 | [`docs/`](docs/) | The project documents as PDF | see below |
+
+### How the folders depend on each other
+
+```mermaid
+flowchart LR
+  TR["training/<br/>scripts 01-19"] -- "model_data.cc, golden.h<br/>rf_model.h, rhythm_ml_model.h" --> SF["stream_fw/<br/>hub + node firmware"]
+  GEN["generator/<br/>export_library.py"] -- "ecg_library.bin<br/>(node flash)" --> SF
+  AF["analog_fw/components/ecg_dsp<br/>Pan-Tompkins, beat cutter"] --> SF
+  NF["node_fw/components/ecg_common<br/>ESP-NOW link"] --> SF
+  SF -- "host_stream X lines<br/>(exact model inputs)" --> TR
+  GEN -- "sources.py<br/>beat cutting" --> TR
+```
 
 ## Documents
 
@@ -132,6 +154,32 @@ retraining. Full details: [training/README.md](training/README.md).
 - **C equals Python:** each monitor feature, the forest and the rhythm model are checked decision for
   decision between the hub's C code and the scoring script.
 - **The board runs the scored model:** model SHA-256 and a golden test at every boot.
+
+## Validation ladder
+
+Each step adds one real-world piece, so a loss points at its cause.
+
+```mermaid
+flowchart TD
+  S1["1. Model on the S3<br/>40 / 40 golden beats, 0 LSB"] --> S2["2. Hub's C processing on the PC<br/>macro-F1 0.545 vs 0.562"]
+  S2 --> S3["3. Real boards and radio<br/>4 937 / 4 937 beats identical"]
+  S3 --> S4["4. Lossy link, PC<br/>detection over 99 % at 20 % loss"]
+  S4 --> S5["5. Live vs training beats<br/>gap mostly in F"]
+  S5 --> S6["6. Distance<br/>open"]
+  S6 --> S7["7. Link faults on the boards<br/>open"]
+  S7 --> S8["8. Noise, NSTDB<br/>gate recovers much of the loss"]
+  S8 --> S9["9. Resources<br/>memory and timing done, power open"]
+  classDef done fill:#e5f4e4,stroke:#2e7d32,color:#13233A
+  classDef open fill:#f9eeda,stroke:#b26a00,color:#13233A
+  class S1,S2,S3,S4,S5,S8 done
+  class S6,S7,S9 open
+```
+
+## Photos and screenshots
+
+| The monitor page (demo data) | The boards | Hub boot log |
+|---|---|---|
+| ![Monitor page](docs/img/monitor_page_demo.png) | <!-- add docs/img/boards.jpg --> *photo to add: `docs/img/boards.jpg`* | <!-- add docs/img/boot_log.png --> *screenshot to add: `docs/img/boot_log.png`* |
 
 ## Hardware
 

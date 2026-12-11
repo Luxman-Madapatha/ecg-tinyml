@@ -7,6 +7,22 @@ rerun on its own.
 **The one rule:** the test patients (DS2) never inform a choice. Settings are chosen on DS1 (training) or on
 the five validation records; DS2 is scored once per version, with `--final` or the script's default scoring.
 
+```mermaid
+flowchart TD
+  DB[("MIT-BIH Arrhythmia<br/>44 records")] --> E1["01_extract<br/>filter, 125 Hz, 187-sample beats"]
+  E1 --> F1["data/beats.npz"] --> E2["02_split<br/>4 RR features, split by patient"]
+  E2 --> F2["data/dataset.npz"]
+  F2 --> E3["03_baseline<br/>random forest yardstick"]
+  F2 --> E4["04_train + 05_sweep<br/>54 shapes x 3 seeds, chosen on validation"]
+  E4 --> F3["best .keras model"] --> E7["07_quantize<br/>INT8, 800 calibration beats"]
+  E7 --> F4["models/model_int8.tflite"] --> E8["08_export"]
+  E8 --> F5["model_data.cc, golden.h<br/>model_card.json"] --> HUB["hub firmware"]
+  F4 --> E6["06_evaluate --set ds2 --final<br/>scored once"]
+  F4 --> CHK["10-19 checks<br/>on the hub's own C code"]
+  HUB -. "host_stream on the PC" .-> CHK
+  CHK --> F6["rf_model.h<br/>rhythm_ml_model.h"] --> HUB
+```
+
 ## Setup
 
 ```powershell
@@ -24,6 +40,16 @@ Most checks from step 10 on also need gcc (to build `stream_fw/test/host_stream.
 MSYS2 / MinGW and make sure `gcc` is on the PATH.
 
 ## Part 1: making the model (scripts 01–09)
+
+```mermaid
+flowchart LR
+  ALL["MIT-BIH: 44 records<br/>(4 paced records left out)"] --> DS1["DS1: 22 patients"]
+  ALL --> DS2["DS2: 22 other patients<br/>49 181 beats<br/>scored once, at the end"]
+  DS1 --> TRN["Train: 17 patients"]
+  DS1 --> VAL["Validation: 118, 201, 205, 207, 223<br/>every choice is made here"]
+  classDef test fill:#fdecea,stroke:#D9483B,color:#13233A
+  class DS2 test
+```
 
 | Step | Script | In plain words | Output |
 |---|---|---|---|
@@ -52,6 +78,22 @@ python 06_evaluate.py models\model_int8.tflite --set ds2 --final
 **The chosen model:** `cnn_b4_l4_k7_s0_F5_Q0.22`: 4 convolution layers (4, 8, 16, 32 filters, kernel 7) plus
 an RR branch; 5 037 weights, 17 240 B INT8, SHA-256 `37558782b23bb2cb…`. Validation mean F1 (N, S, V)
 0.704 float, 0.709 INT8. DS2 macro-F1 0.562, mean F1 0.688.
+
+```mermaid
+flowchart LR
+  B["Beat<br/>187 x 1"] --> C["Conv1D x 4<br/>4, 8, 16, 32 filters<br/>kernel 7, max-pooling"]
+  C --> G["Global average pool<br/>32"]
+  R["RR features<br/>4"] --> N["Normalization<br/>(inside the model)"] --> D["Dense 8, ReLU"]
+  G --> J["Concatenate<br/>40"]
+  D --> J --> DO["Dropout 0.25"] --> O["Dense 5, softmax<br/>N S V F Q"]
+```
+
+![Sweep: F1 against model size](results/sweep_f1_vs_size.png)
+
+*Validation F1 against model size for the 54 shapes (`05_sweep.py --plot`).*
+
+<!-- Confusion matrix: 06_evaluate.py writes a PNG next to results/eval_<model>_ds2.json; copy it to
+     ../docs/img/confusion_ds2.png and uncomment: ![DS2 confusion matrix](../docs/img/confusion_ds2.png) -->
 
 Settings live in `config.json`: validation records `[118, 201, 205, 207, 223]`, epochs 60, batch 256,
 learning rate 0.001, patience 10, class weights (F × 5, Q 0.22), augmentation probabilities and ranges,
@@ -97,6 +139,12 @@ kinds in a rotated order (em and ma at 18, 12, 6 and 0 dB; baseline wander; flat
 SNR as in the NSTDB: signal power = (median QRS peak-to-peak)² / 8. DS1 records take noise from the first half
 of each noise recording, DS2 records from the second, so tuning and testing never share noise. The model
 never saw this noise in training (training adds Gaussian noise only).
+
+![Noise test timeline](../docs/img/noise_test_timeline.png)
+
+![Accuracy against noise](results/snr_check.png)
+
+*Mean F1 and detection against SNR for electrode motion and muscle noise (`16_snr_check.py`).*
 
 ## Multi-model files (17 and 18)
 
